@@ -24,4 +24,25 @@ public static class GraphFactMapper
             .Select(c => new ExtractedFact("UIComponent", c.Name, c.FilePath, "tree-sitter"))
             .ToList();
     }
+
+    public static IReadOnlyList<ExtractedEdgeFact> ToEdgeFacts(IReadOnlyList<DotNetDependency> dependencies, string filePath)
+    {
+        return dependencies
+            .Select(d => new ExtractedEdgeFact("Class", d.From, "DEPENDS_ON", "Class", d.To, filePath, "roslyn"))
+            .ToList();
+    }
+
+    public static IReadOnlyList<ExtractedEdgeFact> ToEdgeFacts(IReadOnlyList<DotNetModuleMembership> memberships, string filePath)
+    {
+        return memberships
+            .Select(m => new ExtractedEdgeFact("Class", m.ClassName, "BELONGS_TO", "Module", m.ModuleName, filePath, "roslyn"))
+            .ToList();
+    }
+
+    public static IReadOnlyList<ExtractedEdgeFact> ToEdgeFacts(IReadOnlyList<ExternalSystemReference> references, string filePath)
+    {
+        return references
+            .Select(r => new ExtractedEdgeFact("Package", r.PackageName, "CALLS_EXTERNAL", "ExternalSystem", r.ExternalSystemName, filePath, "package-allowlist"))
+            .ToList();
+    }
 }

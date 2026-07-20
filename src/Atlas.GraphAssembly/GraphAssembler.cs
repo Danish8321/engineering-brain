@@ -7,10 +7,27 @@ public static class GraphAssembler
         return facts
             .GroupBy(f => (f.Kind, f.Name))
             .Select(group => new GraphNode(
-                CanonicalId: $"{group.Key.Kind.ToLowerInvariant()}:{group.Key.Name.ToLowerInvariant()}",
+                CanonicalId: CanonicalId(group.Key.Kind, group.Key.Name),
                 Kind: group.Key.Kind,
                 Name: group.Key.Name,
                 Provenance: group.Select(f => new Provenance(f.SourceFile, f.Extractor)).ToList()))
             .ToList();
     }
+
+    public static IReadOnlyList<GraphEdge> AssembleEdges(IEnumerable<ExtractedEdgeFact> facts)
+    {
+        return facts
+            .GroupBy(f => (
+                From: CanonicalId(f.FromKind, f.FromName),
+                f.EdgeType,
+                To: CanonicalId(f.ToKind, f.ToName)))
+            .Select(group => new GraphEdge(
+                FromCanonicalId: group.Key.From,
+                EdgeType: group.Key.EdgeType,
+                ToCanonicalId: group.Key.To,
+                Provenance: group.Select(f => new Provenance(f.SourceFile, f.Extractor)).ToList()))
+            .ToList();
+    }
+
+    private static string CanonicalId(string kind, string name) => $"{kind.ToLowerInvariant()}:{name.ToLowerInvariant()}";
 }
