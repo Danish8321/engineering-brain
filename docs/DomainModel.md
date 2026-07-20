@@ -35,6 +35,7 @@ Grouped by dimension. Each is a node type in the graph.
 - `Enum`
 - `DTO / Model`
 - `Configuration` (appsettings, env, feature flags)
+- `UIComponent` (Angular/React/etc. component — template, bindings, no Roslyn-style method set)
 
 **API dimension**
 - `Controller`
@@ -172,14 +173,13 @@ Feature: User Login  ──SPANS──> [CLM-Angular, Identity-API]
    ├── Class:     KeycloakTokenService     (Identity-API)
    ├── Class:     JwtValidationMiddleware  (Identity-API)
    ├── Table:     Users, AuditLog          (Identity DB)
-   └── UI:        login.component.ts        (CLM-Angular)
+   └── UIComponent: login.component.ts     (CLM-Angular)
    PARTICIPATES_IN
 Workflow: Login Flow
    Angular → Keycloak → JWT issue → .NET middleware validate → Authorization policy → Identity DB → Audit log
-   EXPLAINED_BY
-   └── Document: adr-0007-auth.md, identity-readme.md
-   OWNED_BY
-   └── Team: Identity
+
+Document: adr-0007-auth.md, identity-readme.md  ──EXPLAINS──> Feature: User Login
+Team: Identity                                  ──OWNS──────> Feature: User Login
 ```
 
 One question — "How does authentication work?" — is answered by traversing this subgraph and letting the LLM narrate it *with citations to each node's source*. That is the entire product thesis in one picture.

@@ -11,5 +11,6 @@ ADRs capture the *why* behind the major technical choices, in a stable, reviewab
 | [0005](./0005-event-driven-incremental-ingestion.md) | Event-driven incremental ingestion | Accepted |
 | [0006](./0006-polyglot-persistence.md) | Polyglot persistence (Neo4j + Qdrant + OpenSearch + Postgres + Blob) | Accepted |
 | [0007](./0007-evidence-backed-answers.md) | Evidence-backed, grounded answers | Accepted |
+| [0008](./0008-uicomponent-node-type.md) | UIComponent as a distinct node type | Accepted |
 
 Format: a trimmed MADR (Markdown ADR). Status is one of Proposed / Accepted / Superseded.

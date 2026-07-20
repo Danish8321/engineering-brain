@@ -30,14 +30,19 @@ Full consistency audit of the Atlas blueprint (docs/ folder, 13 docs + ADRs). No
 - [AI agent table phase tags](.scratch/issues/0011-ai-agent-table-phase-tags.md) — added Phase column (all Phase 5), intro line states table is entirely Phase 5 scope
 - [Vision "no duplication" wording](.scratch/issues/0012-vision-no-duplication-wording.md) — reworded to name Neo4j as sole authoritative fact, exempt derived/rebuildable indices
 - [/tenants admin API authz tier](.scratch/issues/0013-tenants-admin-api-authz-tier.md) — added platform-admin role tier, separate from tenant-scoped RBAC, fully audited
+- [UIComponent node type](.scratch/issues/0014-uicomponent-node-type.md) — new Code-dimension type for frontend components, distinct from Class; ADR 0008
+- [Inverse edge naming (EXPLAINED_BY/OWNED_BY)](.scratch/issues/0015-inverse-edge-naming.md) — prose shorthand only, no inverse edge types; fixed DomainModel.md worked example and AIArchitecture.md traversal list
+- [Graph Service write path](.scratch/issues/0016-graph-service-write-path.md) — Graph Service is sole writer to Neo4j; enrichers emit facts, don't write storage directly; fixed Architecture.md and IngestionPipeline.md Stage 8
+- [Webhook node type](.scratch/issues/0017-webhook-node-type.md) — reuse Controller, no new type; fixed IngestionPipeline.md Stage 5 example
+- [DataModel.md catalog sync](.scratch/issues/0018-datamodel-catalog-sync.md) — mechanical fix, added UIComponent + PERSISTS_TO to DataModel.md's label/relationship lists
 
 ## Status
 
-All 13 frontier tickets from the first scan resolved and closed. Audit complete for this pass — see "Not yet specified" above for scan areas not yet covered (full IngestionPipeline stage-by-stage, APIContracts endpoint-by-endpoint, Deployment scaling/observability, remaining ADRs 0001-0005/0007 individually). A second scan pass would be a fresh wayfinder charting session, not a continuation of this map's frontier.
+Second scan pass (IngestionPipeline.md, AIArchitecture.md, DataModel.md, APIContracts.md, Security.md gone through stage-by-stage/section-by-section) resolved 5 more tickets (0014-0018), all closed. Security.md, APIContracts.md checked clean against prior decisions. ADRs 0001-0005/0007 reconciliation pass (`.scratch/plans/0001-adr-reconciliation-pass.md`) complete — all 6 checked clean, no drift, no new tickets. Third pass: Deployment.md, Roadmap.md, PRD.md, Vision.md scanned — all clean, no new tickets (Vision.md already carries 0012's fix, Deployment.md already carries 0006/0007's pgvector-topology fix).
 
 ## Not yet specified
 
-Initial scan (see below) covered entity/relationship mismatches, tech-stack drift, tenancy, provenance, ADR-vs-body-doc alignment, and roadmap/pipeline coverage. Not yet scanned: IngestionPipeline.md's 9 stages in detail (beyond dedup), full APIContracts.md endpoint-by-endpoint pass, Deployment.md scaling/observability section, and ADRs 0001-0005/0007+ individually against their referencing docs (only ADR 0006 got deep scrutiny this pass). Expect more tickets to graduate once those get their own pass.
+Nothing — all 13 docs + ADRs scanned across three passes. Audit complete.
 
 ## Frontier tickets (13, from first scan)
 

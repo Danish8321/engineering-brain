@@ -40,7 +40,7 @@ Map natural-language mentions to canonical graph nodes using the glossary, alias
 
 ### 3. Graph traversal (the differentiator)
 From the grounded nodes, run typed traversals appropriate to the intent:
-- **Explain feature** → feature subgraph (implemented-by, participates-in, explained-by, owned-by).
+- **Explain feature** → feature subgraph (implemented-by, participates-in, explains, owns).
 - **Show flow X→Y** → ordered workflow steps between the endpoints.
 - **Impact of change** → reverse-dependency closure from the target (who `CALLS`/`DEPENDS_ON`/`PERSISTS_TO` it).
 - **Which apps do Z** → capability→feature→application spans.

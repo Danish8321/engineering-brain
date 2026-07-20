@@ -15,7 +15,7 @@ How knowledge is physically stored across five stores, and why each exists. The 
 
 ## Neo4j — the knowledge graph
 
-Node labels mirror the [Domain Model](./DomainModel.md) catalog: `Organization, Application, Repository, Branch, Commit, Class, Interface, Method, Endpoint, Controller, Service, RepositoryComponent, Module, Layer, Database, Table, Column, StoredProcedure, Queue, Event, ExternalSystem, PackageVersion, Vulnerability, BusinessCapability, Feature, Workflow, BusinessRule, Document, ADR, PRD, Diagram, Team, Developer, Release, PullRequest, Issue`.
+Node labels mirror the [Domain Model](./DomainModel.md) catalog: `Organization, Application, Repository, Branch, Commit, Class, Interface, Method, UIComponent, Endpoint, Controller, Service, RepositoryComponent, Module, Layer, Database, Table, Column, StoredProcedure, Queue, Event, ExternalSystem, PackageVersion, Vulnerability, BusinessCapability, Feature, Workflow, BusinessRule, Document, ADR, PRD, Diagram, Team, Developer, Release, PullRequest, Issue`.
 
 **Common properties on every node**
 ```
@@ -34,7 +34,7 @@ lastConfirmed : datetime
 status        : enum {active, stale, orphaned, deprecated}
 ```
 
-**Relationship types** carry the same provenance triplet (`extractor, confidence, sourceCommit`) so an edge can be cited and aged. Representative edges: `OWNS, HAS_REPOSITORY, CONTAINS, DECLARES, CALLS, IMPLEMENTS, DEPENDS_ON, IMPORTS, EXPOSES, USES, READS, WRITES, REFERENCES, MODIFIES, PUBLISHES, SUBSCRIBES_TO, CALLS_EXTERNAL, REALIZED_BY, IMPLEMENTED_BY, PARTICIPATES_IN, STEP, ENFORCED_BY, SPANS, EXPLAINS, DECIDES, USES_PACKAGE, HAS_VULNERABILITY, UPGRADES_TO, AUTHORED, INCLUDES`.
+**Relationship types** carry the same provenance triplet (`extractor, confidence, sourceCommit`) so an edge can be cited and aged. Representative edges: `OWNS, HAS_REPOSITORY, CONTAINS, DECLARES, CALLS, IMPLEMENTS, DEPENDS_ON, IMPORTS, EXPOSES, USES, READS, WRITES, PERSISTS_TO, REFERENCES, MODIFIES, PUBLISHES, SUBSCRIBES_TO, CALLS_EXTERNAL, REALIZED_BY, IMPLEMENTED_BY, PARTICIPATES_IN, STEP, ENFORCED_BY, SPANS, EXPLAINS, DECIDES, USES_PACKAGE, HAS_VULNERABILITY, UPGRADES_TO, AUTHORED, INCLUDES`.
 
 **Indexing & partitioning.** Index on `(tenantId, id)`, `(tenantId, name)`, and label-specific keys (FQN for code, route for endpoints, canonical name for features). `tenantId` on every node/edge enforces isolation at query time. Hot traversal paths (feature subgraph, dependency closure) are validated against realistic depth to keep them bounded.
 

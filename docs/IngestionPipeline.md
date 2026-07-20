@@ -48,7 +48,7 @@ Feature: Payment Intent
                  → Controller: PaymentsController
                  → Table: PaymentIntents
                  → Endpoint: POST /payments/intent
-                 → Webhook: CircleWebhookController
+                 → Controller: CircleWebhookController
   REALIZED_BY   ← BusinessCapability: Payments
 ```
 Every feature node and link is **inferred**, carries a confidence score, and is subject to human confirmation (feedback loop). Low-confidence proposals are staged, not published as fact.
@@ -65,7 +65,7 @@ Each step binds to a real Layer-3/4 object so the workflow renders as a sequence
 Ingest and connect all knowledge documents — README, wiki, Markdown, Obsidian vaults, ADRs, PRDs, RFCs, meeting notes, Swagger/OpenAPI, DB schema docs, IaC, Postman, diagrams. Link each document to the code/API/feature it describes via name/path/route matches plus embedding similarity above threshold. Output: `Document, ADR, PRD, Diagram` nodes and `EXPLAINS, DECIDES, REFERENCES` edges. This is what lets an answer cite the *design decision*, not just the code.
 
 ## Stage 8 — Knowledge graph assembly
-Merge everything into Neo4j with canonical-ID deduplication (one node per real thing across repos), cross-repository linking (shared libraries, shared external systems, app-to-app calls/events), and conflict handling (deterministic facts never silently overwritten by inference). Mark nodes whose source changed but weren't re-confirmed as `stale`. This stage produces the single connected organizational graph.
+Ingestion Service hands everything extracted so far to Graph Service, the sole write path into Neo4j (see [Architecture.md](./Architecture.md)). Graph Service performs canonical-ID deduplication (one node per real thing across repos), cross-repository linking (shared libraries, shared external systems, app-to-app calls/events), and conflict handling (deterministic facts never silently overwritten by inference). Mark nodes whose source changed but weren't re-confirmed as `stale`. This stage produces the single connected organizational graph.
 
 ## Stage 9 — Embeddings & index build
 Only now: chunk code/docs/feature-summaries, embed them (versioned by model), and write to Qdrant; build the OpenSearch keyword index for symbols/text. Every vector/keyword entry carries the originating `nodeId` so retrieval always resolves back to the graph and its provenance. Embeddings are one index over the truth, not the truth.

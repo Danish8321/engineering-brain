@@ -73,9 +73,9 @@ High-level architecture of Atlas. The guiding rule from the Vision holds through
 
 **Ingestion Service.** Orchestrates the enrichment pipeline (see [IngestionPipeline.md](./IngestionPipeline.md)). Coordinates enrichers, tracks per-repo indexing state, supports incremental (changed-files) and full re-index. Emits `KnowledgeExtracted` events.
 
-**Enrichers (pluggable workers).** Roslyn (.NET), Tree-sitter (multi-language), Graphify (relationships), SQL analyzer, document parser, package analyzer, and the LLM-backed **Feature/Workflow discovery** enricher. Each consumes work from the bus, writes to storage, and is independently deployable/scalable.
+**Enrichers (pluggable workers).** Roslyn (.NET), Tree-sitter (multi-language), Graphify (relationships), SQL analyzer, document parser, package analyzer, and the LLM-backed **Feature/Workflow discovery** enricher. Each consumes work from the bus, emits extracted facts to Graph Service (never writes storage directly), and is independently deployable/scalable.
 
-**Graph Service.** The gatekeeper to Neo4j. Exposes typed operations to create/update knowledge objects and to traverse (dependency paths, feature subgraphs, impact sets). All graph mutation goes through here so invariants and provenance are enforced in one place.
+**Graph Service.** The gatekeeper to Neo4j — the sole write path. Exposes typed operations to create/update knowledge objects and to traverse (dependency paths, feature subgraphs, impact sets). All graph mutation goes through here, applying the identity/deduplication rules and provenance sub-model (see [DomainModel.md](./DomainModel.md)) in one place — enrichers never touch Neo4j directly.
 
 **Search Service.** Owns vector (Qdrant) and keyword (OpenSearch) indices and the **hybrid fusion** logic that merges graph, vector, and keyword results into a single ranked evidence set.
 
