@@ -3,4 +3,6 @@
   <Project Path="Atlas.CodeExtraction/Atlas.CodeExtraction.csproj" />
   <Project Path="Atlas.GraphAssembly.Tests/Atlas.GraphAssembly.Tests.csproj" />
   <Project Path="Atlas.GraphAssembly/Atlas.GraphAssembly.csproj" />
+  <Project Path="Atlas.Ingestion.Tests/Atlas.Ingestion.Tests.csproj" />
+  <Project Path="Atlas.Ingestion/Atlas.Ingestion.csproj" />
 </Solution>
