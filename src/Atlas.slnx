@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="Atlas.CodeExtraction.Tests/Atlas.CodeExtraction.Tests.csproj" />
+  <Project Path="Atlas.CodeExtraction/Atlas.CodeExtraction.csproj" />
+</Solution>
